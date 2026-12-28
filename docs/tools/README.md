@@ -8,7 +8,7 @@
   folders.
 - [s3-clean](s3-clean/README.md): remove objects from one or more S3-compatible
   buckets.
-- [GCP Secret Manager](gcp-secrets/README.md): export labels and update labels
+- [GSM](gsm/README.md): export labels and update labels
   from a local JSON definition.
 
 Examples in these guides use reserved placeholder domains and names. Do not

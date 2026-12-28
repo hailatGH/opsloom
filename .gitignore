@@ -62,7 +62,7 @@ yarn-error.log
 # Local infrastructure configuration and exports
 /tshctx/examples/conf.yaml
 /s3/lade.yaml
-/gcp-secret-mamanger/secrets.json
+/gsm/secrets.json
 
 
 

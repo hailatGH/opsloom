@@ -33,8 +33,8 @@ opsloom tshctx --config ./conf.yaml --dry-run
 opsloom kfuse --append ./cluster-kubeconfig.yaml
 opsloom isync --csv ./secrets.csv --project-id PROJECT_ID --dry-run
 opsloom s3-clean bucket-a bucket-b --profile dev
-opsloom gcp-export --project-id PROJECT_ID --output ./labels.json
-opsloom gcp-labels --project-id PROJECT_ID --file ./labels.json --dry-run
+opsloom gsm-export --project-id PROJECT_ID --output ./labels.json
+opsloom gsm-labels --project-id PROJECT_ID --file ./labels.json --dry-run
 ```
 
 ## Tool map
@@ -45,8 +45,8 @@ opsloom gcp-labels --project-id PROJECT_ID --file ./labels.json --dry-run
 | `kfuse` | Merge kubeconfig files | [kfuse](tools/kfuse/README.md) |
 | `isync` | Synchronize Infisical secrets with a CSV | [isync](tools/isync/README.md) |
 | `s3-clean` | Delete objects from S3-compatible buckets | [s3-clean](tools/s3-clean/README.md) |
-| `gcp-export` | Export Google Secret Manager labels | [GCP Secret Manager](tools/gcp-secrets/README.md) |
-| `gcp-labels` | Update Google Secret Manager labels from JSON | [GCP Secret Manager](tools/gcp-secrets/README.md) |
+| `gsm-export` | Export Google Secret Manager labels | [GSM](tools/gsm/README.md) |
+| `gsm-labels` | Update Google Secret Manager labels from JSON | [GSM](tools/gsm/README.md) |
 
 ## Repository layout
 

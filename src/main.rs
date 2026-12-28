@@ -23,9 +23,9 @@ enum Tool {
     /// Delete objects from S3-compatible buckets.
     S3Clean { #[arg(trailing_var_arg = true, allow_hyphen_values = true)] args: Vec<OsString> },
     /// Export Google Secret Manager secret labels to JSON.
-    GcpExport { #[arg(trailing_var_arg = true, allow_hyphen_values = true)] args: Vec<OsString> },
+    GsmExport { #[arg(trailing_var_arg = true, allow_hyphen_values = true)] args: Vec<OsString> },
     /// Update Google Secret Manager labels from a JSON definitions file.
-    GcpLabels { #[arg(trailing_var_arg = true, allow_hyphen_values = true)] args: Vec<OsString> },
+    GsmLabels { #[arg(trailing_var_arg = true, allow_hyphen_values = true)] args: Vec<OsString> },
 }
 
 fn main() -> ExitCode {
@@ -44,8 +44,8 @@ fn run(cli: Cli) -> Result<u8> {
         Tool::Kfuse { args } => ("kfuse/kfuse/__main__.py", args),
         Tool::Isync { args } => ("isync/isync/__main__.py", args),
         Tool::S3Clean { args } => ("s3/cleanup.py", args),
-        Tool::GcpExport { args } => ("gcp-secret-mamanger/get-secrets.py", args),
-        Tool::GcpLabels { args } => ("gcp-secret-mamanger/update_secret_labels.py", args),
+        Tool::GsmExport { args } => ("gsm/get-secrets.py", args),
+        Tool::GsmLabels { args } => ("gsm/update_secret_labels.py", args),
     };
 
     let script_path = std::path::Path::new(REPO_ROOT).join(script);

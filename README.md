@@ -44,8 +44,8 @@ opsloom tshctx --config ./conf.yaml
 opsloom kfuse --append ~/.kube/new-cluster.yaml
 opsloom isync --csv secrets.csv --project-id PROJECT_ID --dry-run
 opsloom s3-clean bucket-one bucket-two --profile production
-opsloom gcp-export --project-id PROJECT_ID --output secrets.json
-opsloom gcp-labels --project-id PROJECT_ID --file secrets.json --dry-run
+opsloom gsm-export --project-id PROJECT_ID --output labels.json
+opsloom gsm-labels --project-id PROJECT_ID --file labels.json --dry-run
 ```
 
 See `opsloom --help` and `opsloom <command> --help` for the command list. The
@@ -57,8 +57,8 @@ tool-specific docs remain useful for details:
 | `kfuse` | Kubeconfig merger | [kfuse guide](docs/tools/kfuse/README.md) |
 | `isync` | Infisical CSV synchronization | [isync guide](docs/tools/isync/README.md) |
 | `s3-clean` | S3-compatible bucket cleanup | [S3 guide](docs/tools/s3-clean/README.md) |
-| `gcp-export` | Export Secret Manager labels | [GCP Secret Manager guide](docs/tools/gcp-secrets/README.md) |
-| `gcp-labels` | Update Secret Manager labels | [GCP Secret Manager guide](docs/tools/gcp-secrets/README.md) |
+| `gsm-export` | Export Secret Manager labels | [GSM guide](docs/tools/gsm/README.md) |
+| `gsm-labels` | Update Secret Manager labels | [GSM guide](docs/tools/gsm/README.md) |
 
 ## Open source
 
