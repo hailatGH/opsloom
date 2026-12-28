@@ -40,7 +40,7 @@ Use a subcommand to select a tool. Arguments after the tool name are passed
 through to that tool, including its existing flags:
 
 ```sh
-opsloom tshctx --config examples/conf.yaml
+opsloom tshctx --config ./conf.yaml
 opsloom kfuse --append ~/.kube/new-cluster.yaml
 opsloom isync --csv secrets.csv --project-id PROJECT_ID --dry-run
 opsloom s3-clean bucket-one bucket-two --profile production
@@ -53,12 +53,12 @@ tool-specific docs remain useful for details:
 
 | Opsloom command | Existing tool | Documentation |
 | --- | --- | --- |
-| `tshctx` | Teleport and Kubernetes context setup | [tshctx/README.md](tshctx/README.md) |
-| `kfuse` | Kubeconfig merger | [kfuse/README.md](kfuse/README.md) |
-| `isync` | Infisical CSV synchronization | [isync/README.md](isync/README.md) |
-| `s3-clean` | S3-compatible bucket cleanup | [s3](s3/) |
-| `gcp-export` | Export Secret Manager labels | [gcp-secret-mamanger](gcp-secret-mamanger/) |
-| `gcp-labels` | Update Secret Manager labels | [gcp-secret-mamanger](gcp-secret-mamanger/) |
+| `tshctx` | Teleport and Kubernetes context setup | [tshctx guide](docs/tools/tshctx/README.md) |
+| `kfuse` | Kubeconfig merger | [kfuse guide](docs/tools/kfuse/README.md) |
+| `isync` | Infisical CSV synchronization | [isync guide](docs/tools/isync/README.md) |
+| `s3-clean` | S3-compatible bucket cleanup | [S3 guide](docs/tools/s3-clean/README.md) |
+| `gcp-export` | Export Secret Manager labels | [GCP Secret Manager guide](docs/tools/gcp-secrets/README.md) |
+| `gcp-labels` | Update Secret Manager labels | [GCP Secret Manager guide](docs/tools/gcp-secrets/README.md) |
 
 ## Open source
 
