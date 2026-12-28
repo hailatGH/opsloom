@@ -10,10 +10,9 @@ cargo check
 cargo run -- --help
 ```
 
-The current dispatcher is in `src/main.rs`. Tool implementations are still
-Python programs. Avoid adding new dependencies on the Python bridge: the goal
-is to move each implementation into a Rust module and then remove its Python
-entry point once behavior is covered.
+The dispatcher is in `src/main.rs`; tool implementations are in `src/`. Keep
+behavior in Rust and use vendor CLIs only for service authentication and API
+operations that already rely on those clients.
 
 ## Rust port sequence
 
@@ -27,7 +26,7 @@ For each tool:
    them.
 4. Use synthetic fixtures only. Do not copy real client names, endpoints,
    tokens, or cluster configuration into tests.
-5. Validate the Rust build and behavior before removing the Python version.
+5. Validate the Rust build and behavior before publishing the change.
 6. Update installation requirements and the tool guide to reflect the port.
 
 ## Pull requests

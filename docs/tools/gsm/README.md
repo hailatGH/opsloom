@@ -10,8 +10,8 @@ opsloom gsm-labels --project-id YOUR_PROJECT_ID --file ./labels.json --dry-run
 opsloom gsm-labels --project-id YOUR_PROJECT_ID --file ./labels.json --secret-id EXAMPLE_SECRET
 ```
 
-Authenticate with Google Application Default Credentials before use. Treat
-the JSON file as internal metadata: secret names and labels can still disclose
+Authenticate with `gcloud` before use. Opsloom invokes the Google Cloud CLI for
+Secret Manager operations. Treat the JSON file as internal metadata: secret
+names and labels can still disclose
 project structure. Do not commit exports from a real project. Use a scrubbed
-example for documentation. The current implementation uses the Python Google
-Cloud client behind the Rust dispatcher.
+example for documentation.

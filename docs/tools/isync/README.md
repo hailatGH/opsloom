@@ -19,7 +19,7 @@ opsloom isync --csv ./secrets.csv --project-id YOUR_PROJECT_ID --dry-run
 opsloom isync --csv ./secrets.csv --project-id YOUR_PROJECT_ID --domain https://infisical.example.invalid
 ```
 
-The Infisical CLI must be installed and authenticated. Use a machine identity
-token only through a secure local mechanism; never place it in a committed
-command transcript or file. The current implementation is Python behind the
-Rust dispatcher.
+The Infisical CLI must be installed and authenticated. Opsloom's CSV and sync
+logic is implemented in Rust. Use a machine identity token only through a
+secure local mechanism; never place it in a committed
+command transcript or file.

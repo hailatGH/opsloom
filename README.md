@@ -4,11 +4,9 @@ Opsloom is a single command line entry point for day to day DevOps work. The
 name combines *operations* with *loom*: small tools brought together in one
 place.
 
-> **Migration status:** this first Rust release adds the unified command and
-> forwards each subcommand to the current Python implementation. The tool
-> internals have not yet been ported to Rust. This keeps the existing behavior
-> available while the migration is completed; Python and each tool's existing
-> dependencies are still required for now.
+Opsloom is implemented in Rust. Cloud and infrastructure integrations invoke
+their vendor CLIs so they can reuse the user's existing authentication and
+profiles; Python is not required.
 
 ## Install
 
@@ -26,13 +24,10 @@ your `PATH` if needed. To install a local development build instead:
 cargo install --path . --force
 ```
 
-The current migration bridge also needs Python 3 and the dependencies for the
-selected tool. Follow the relevant tool README for setup. Since the bridge
-locates these scripts in the checkout used to build Opsloom, keep that checkout
-in place after installing the binary. The external tools used by those
-integrations (such as `tsh`, `kubectl`, `infisical`, and AWS/GCP credentials)
-must also be available as documented there. These checkout and Python
-requirements will go away as each command is ported to Rust.
+Install the vendor CLI required by a command and configure its credentials:
+`tsh` and `kubectl` for Teleport, `infisical` for secret sync, `aws` for S3,
+and `gcloud` for Google Secret Manager. Rust dependencies are included in the
+Opsloom binary; Python and the source checkout are not needed at runtime.
 
 ## Commands
 
@@ -76,6 +71,5 @@ cargo run -- --help
 cargo run -- tshctx --help
 ```
 
-The Rust command dispatcher lives in `src/main.rs`. The migration plan is to
-port each tool's behavior into Rust subcommands and remove the Python bridge
-once that command has feature parity.
+The CLI lives in `src/main.rs`; tool implementations live in `src/`. Run
+`cargo check` after changes and keep command behavior documented in `docs/`.

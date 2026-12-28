@@ -30,4 +30,4 @@ opsloom tshctx --config ./conf.yaml --dry-run
 ```
 
 Requires `tsh` and `kubectl` on `PATH`. Teleport authentication prompts use the
-terminal. The Rust dispatcher currently invokes the Python implementation.
+terminal. Context planning and configuration parsing are implemented in Rust.

@@ -13,5 +13,5 @@ opsloom kfuse --no-backup ./new-cluster.yaml
 
 Backups are kept outside `~/.kube` so Kubernetes tools do not interpret them
 as additional configurations. Kubeconfig files can contain credentials and
-private API endpoints; do not commit real files. The current implementation is
-Python behind the Rust dispatcher.
+private API endpoints; do not commit real files. This command is implemented
+in Rust and does not require a vendor CLI.

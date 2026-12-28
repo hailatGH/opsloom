@@ -3,10 +3,8 @@
 ## Requirements
 
 - Rust stable via [rustup](https://rustup.rs/)
-- Python 3 for the current compatibility bridge
-- Dependencies documented by the selected tool
-- The relevant vendor CLI or credentials when a tool uses them (for example,
-  Teleport's `tsh`, `kubectl`, or the Infisical CLI)
+- The relevant vendor CLI and credentials: `tsh` and `kubectl`, `infisical`,
+  `aws`, or `gcloud`
 
 ## Build and install
 
@@ -31,12 +29,8 @@ cargo run -- --help
 cargo run -- tshctx --help
 ```
 
-## Important current limitation
-
-Opsloom currently routes each command to a Python script in the source
-checkout. The scripts and their Python dependencies must be present, and the
-checkout must stay at the same path used when the binary was built. Rust
-subcommands will replace this bridge as their ports are completed.
+The binary contains the Rust implementations. Python and the source checkout
+are not required at runtime.
 
 ## Verify the command list
 

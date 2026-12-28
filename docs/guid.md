@@ -5,16 +5,10 @@ utilities. Its interface is organized as `opsloom <tool> [tool options]`.
 
 ## Current status
 
-The root binary is Rust and provides command routing. The tool implementations
-are currently the original Python programs launched by that Rust dispatcher.
-They are not yet Rust implementations. Python and the selected tool's
-dependencies are still required. The dispatcher also resolves these scripts
-from the checkout used at build time, so the checkout must remain available
-after `cargo install`.
-
-The intended migration path is to port one command at a time, preserve its
-documented behavior, and remove its Python implementation only after parity is
-established. See [Contributing](contributing/README.md).
+The CLI and tool logic are implemented in Rust. Integrations that need vendor
+authentication use the corresponding vendor CLI: `tsh`, `kubectl`,
+`infisical`, `aws`, or `gcloud`. Python and the source checkout are not needed
+after installation. See [Contributing](contributing/README.md).
 
 ## Install and run
 
@@ -52,6 +46,7 @@ opsloom gsm-labels --project-id PROJECT_ID --file ./labels.json --dry-run
 
 ```text
 src/main.rs          Rust CLI and subcommand dispatcher
+src/                 Rust tool implementations
 docs/guid.md         This platform guide
 docs/installation/   Build and installation notes
 docs/commands/       CLI conventions and command index
