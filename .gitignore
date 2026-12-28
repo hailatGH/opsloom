@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# Poetry
+poetry.lock
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.vim
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Kubeconfig backups (don't commit)
+*.backup.*
+
+# Rust/Cargo
+/target/
+**/*.rs.bk
+
+# Node (for potential JS tools)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Local development
+.env
+.env.local
+*.log
+
+# Local infrastructure configuration and exports
+/tshctx/examples/conf.yaml
+/s3/lade.yaml
+/gcp-secret-mamanger/secrets.json
+
+
+
+# Added by cargo
+
+/target
